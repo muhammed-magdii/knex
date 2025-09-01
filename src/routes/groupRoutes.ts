@@ -157,33 +157,6 @@ const groupRoutes = new Elysia({ prefix: '/groups' })
 		return { message: 'Group deleted successfully' }
 	})
 
-	// Update member role (admin only)
-	.patch('/:id/members/:user_id', async (context) => {
-		const { id, user_id } = context.params
-		const body = context.body as {
-			role: 'member' | 'admin' | 'moderator'
-			requester_id: number
-		}
-
-		// Verify requester is an admin
-		const requesterMembership = await knex<GroupMember>('group_members')
-			.where('group_id', id)
-			.where('user_id', body.requester_id)
-			.where('role', 'admin')
-			.first()
-
-		if (!requesterMembership) {
-			return (context.set.status = 403), { message: 'Only admins can change member roles' }
-		}
-
-		const updatedMember = await knex<GroupMember>('group_members')
-			.where('group_id', id)
-			.where('user_id', user_id)
-			.update({ role: body.role })
-			.returning('*')
-
-		return updatedMember[0]
-	})
 
 	.get('/:id/most-active', async (context) => {
 		const { id } = context.params
