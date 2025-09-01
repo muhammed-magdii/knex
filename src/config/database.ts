@@ -6,7 +6,7 @@ const knexInstance = knex({
 		connectionString: process.env.DATABASE_URL || 'postgresql://postgres:admin@localhost:5432/knex',
 	},
 	migrations: {
-		directory: './src/migrations',
+		directory: './migrations',
 		tableName: 'migrations',
 	},
 })

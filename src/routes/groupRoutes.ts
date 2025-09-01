@@ -39,6 +39,17 @@ const groupRoutes = new Elysia({ prefix: '/groups' })
 		return group[0]
 	})
 
+	.put('/:id', async (context) => {
+		const { id } = context.params
+		const body = context.body as {
+			name: string
+			description?: string
+		}
+
+		const group = await knex<Group>('groups').where('id', id).update(body).returning('*')
+		return group[0]
+	})
+
 	// Get all groups (public only, unless user is a member)
 	.get('/', async (context) => {
 		const user_id = context.query.user_id as string

@@ -1,14 +1,12 @@
-# Elysia with Bun runtime
+# Local Setup
 
-## Getting Started
-To get started with this template, simply paste this command into your terminal:
-```bash
-bun create elysia ./elysia-example
-```
+- Make sure to create database named "knex" 
+- Run the migrations through `bun .\cli\index.ts migrate` 
 
 ## Development
 To start the development server run:
 ```bash
+cd src
 bun run dev
 ```
 
